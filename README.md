@@ -49,16 +49,16 @@ SENTINEL separates conversational generation from independent verification.
 
 ```mermaid
 graph TD
-    Client[Client / Demo] -->|POST /v1/calls| API[FastAPI Ingestion]
-    API -->|Validate Request| Pydantic[Pydantic v2 Models]
-    Pydantic -->|Compute Hash & Check Idempotency| DB[(SQLite Database)]
-    DB -->|Enqueue Job| Worker[Bounded Worker Pool]
-    Worker -->|Claim Job| Engine[Deterministic Audit Engine]
-    Engine -->|Validate Transcript & Rules| Rules[Rule Evaluators (7 Types)]
-    Rules -->|Generate Evidence-Backed Findings| Engine
-    Engine -->|Persist Result & Status| DB
-    Client -->|GET /v1/audits/{id}| API
-    API -->|Retrieve Result| DB
+    Client["Client / Demo"] -->|"POST /v1/calls"| API["FastAPI Ingestion"]
+    API -->|"Validate Request"| Pydantic["Pydantic v2 Models"]
+    Pydantic -->|"Compute Hash & Check Idempotency"| DB[("SQLite Database")]
+    DB -->|"Enqueue Job"| Worker["Bounded Worker Pool"]
+    Worker -->|"Claim Job"| Engine["Deterministic Audit Engine"]
+    Engine -->|"Validate Transcript & Rules"| Rules["Rule Evaluators (7 Types)"]
+    Rules -->|"Generate Evidence-Backed Findings"| Engine
+    Engine -->|"Persist Result & Status"| DB
+    Client -->|"GET /v1/audits/&#123;id&#125;"| API
+    API -->|"Retrieve Result"| DB
 ```
 
 ---
